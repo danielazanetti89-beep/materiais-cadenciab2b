@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadência de 10 dias · CadenciaB2B</title>
+<meta name="description" content="Os 6 toques em 10 dias, por e-mail, LinkedIn e telefone. Material gratuito da CadenciaB2B para empresas de serviços de TI.">
+<meta property="og:title" content="Cadência de 10 dias · 6 toques, 3 canais">
+<meta property="og:description" content="O calendário dos 6 toques e o objetivo de cada um. Material gratuito da CadenciaB2B.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7fb; --surface:#ffffff; --ink:#0f1b2d; --muted:#55627a; --line:#e2e6ef;
+    --brand:#1f4fd8; --brand-ink:#ffffff; --brand-soft:#e8eefc;
+    --email:#1f4fd8; --linkedin:#0a66c2; --phone:#0e9f6e; --on-color:#ffffff;
+    --radius:14px; --shadow:0 1px 2px rgba(15,27,45,.06),0 8px 24px rgba(15,27,45,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b1220; --surface:#121b2e; --ink:#e8edf7; --muted:#9aa7bf; --line:#22304a;
+      --brand:#6c93ff; --brand-ink:#0b1220; --brand-soft:#1a2747;
+      --email:#6c93ff; --linkedin:#4aa3f0; --phone:#34d399; --on-color:#0b1220; --shadow:none; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b1220; --surface:#121b2e; --ink:#e8edf7; --muted:#9aa7bf; --line:#22304a;
+    --brand:#6c93ff; --brand-ink:#0b1220; --brand-soft:#1a2747;
+    --email:#6c93ff; --linkedin:#4aa3f0; --phone:#34d399; --on-color:#0b1220; --shadow:none; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{padding:44px 0 8px}
+  .brand{font-weight:800;color:var(--brand)}
+  .eyebrow{margin-top:20px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.1;letter-spacing:-.02em;margin:8px 0 12px;text-wrap:balance}
+  .lead{font-size:18px;color:var(--muted);margin:0}
+  section{margin:24px 0}
+  h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .callout{border-left:4px solid var(--brand);background:var(--brand-soft);padding:14px 16px;border-radius:10px;margin-top:14px}
+  .timeline{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:4px 0 16px}
+  .tday{text-align:center;font-size:12px;color:var(--muted)}
+  .tday .bar{height:36px;border-radius:8px;background:var(--line);margin-bottom:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--on-color)}
+  .tday.e .bar{background:var(--email)} .tday.l .bar{background:var(--linkedin)} .tday.p .bar{background:var(--phone)}
+  .tbl{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .tpl{position:relative;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:16px;white-space:pre-wrap;font-size:15px;line-height:1.55;margin-top:8px}
+  .copy{position:absolute;top:10px;right:10px;font:600 12px Inter,system-ui,sans-serif;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+  .locked{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .locked span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px dashed var(--line);color:var(--muted)}
+  .cta{background:var(--brand);color:var(--brand-ink);border-radius:var(--radius);padding:28px}
+  .cta h2{color:var(--brand-ink)}
+  .cta p{margin:0 0 16px}
+  .btn{display:inline-block;background:var(--brand-ink);color:var(--brand);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px}
+  .cta a.plain{color:var(--brand-ink);font-weight:700}
+  footer{color:var(--muted);font-size:13px;padding:16px 0 48px}
+  .signature{font-size:20px;font-weight:800;color:var(--ink);margin:0 0 6px}
+  @media (max-width:640px){.tday{font-size:10px}.tday .bar{font-size:10px;height:30px}.timeline{gap:2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">CadenciaB2B</div>
+  <div class="eyebrow">Material gratuito · Empresas de serviços de TI</div>
+  <h1>Cadência de 10 dias: 6 toques, 3 canais</h1>
+  <p class="lead">O calendário que eu sigo para que nenhuma conversa morra no primeiro e-mail sem resposta.</p>
+</header>
+
+<section class="card">
+  <h2>O calendário</h2>
+  <div class="timeline" role="img" aria-label="Dia 1 e-mail, dia 2 LinkedIn, dia 3 ligação, dia 5 e-mail, dia 7 LinkedIn, dia 10 e-mail">
+    <div class="tday e"><div class="bar">✉</div>D1</div>
+    <div class="tday l"><div class="bar">in</div>D2</div>
+    <div class="tday p"><div class="bar">☎</div>D3</div>
+    <div class="tday"><div class="bar"></div>D4</div>
+    <div class="tday e"><div class="bar">✉</div>D5</div>
+    <div class="tday"><div class="bar"></div>D6</div>
+    <div class="tday l"><div class="bar">in</div>D7</div>
+    <div class="tday"><div class="bar"></div>D8</div>
+    <div class="tday"><div class="bar"></div>D9</div>
+    <div class="tday e"><div class="bar">✉</div>D10</div>
+  </div>
+  <div class="tbl">
+  <table>
+    <thead><tr><th>Dia</th><th>Canal</th><th>Objetivo do toque</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>E-mail</td><td>Dar um motivo real para falar com aquela empresa</td></tr>
+      <tr><td><b>2</b></td><td>LinkedIn</td><td>Colocar o seu rosto e o seu nome na frente da pessoa</td></tr>
+      <tr><td><b>3</b></td><td>Ligação</td><td>Conversa curta para ver se faz sentido seguir</td></tr>
+      <tr><td><b>5</b></td><td>E-mail</td><td>Trazer algo útil sobre o mercado dela, não sobre você</td></tr>
+      <tr><td><b>7</b></td><td>LinkedIn</td><td>Um novo ângulo, fácil de responder em uma linha</td></tr>
+      <tr><td><b>10</b></td><td>E-mail</td><td>Encerrar com respeito e deixar a porta aberta</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout"><b>Repare na ordem:</b> quando o telefone toca, o seu nome já apareceu duas vezes.</div>
+</section>
+
+<section class="card">
+  <h2>Um modelo para usar hoje · Dia 1</h2>
+<div class="tpl"><button class="copy" type="button">Copiar</button>Assunto: [Empresa] e [tema do sinal]
+
+Oi, [Nome], tudo bem?
+
+Vi que a [Empresa] [sinal real: abriu uma nova unidade / está contratando para TI].
+
+Em momentos assim, costuma aparecer [dor ligada ao sinal].
+
+A [Sua empresa] cuida de [o que você faz, em uma linha] para empresas como a [Empresa].
+
+Faz sentido uma conversa de 15 minutos para eu entender como vocês lidam com isso hoje?
+
+[Seu nome]</div>
+  <p style="margin:14px 0 0;color:var(--muted)">Os outros 5 toques têm modelo próprio, e o que faz a cadência funcionar está nos detalhes:</p>
+  <div class="locked"><span>Roteiro da ligação</span><span>E-mail com dado do mercado</span><span>Mensagem do Dia 7</span><span>E-mail de encerramento</span><span>Quando parar</span></div>
+</section>
+
+<section class="cta">
+  <h2>Quer a cadência completa rodando na sua empresa?</h2>
+  <p>Em 30 minutos eu olho como está a sua prospecção hoje e te mostro como aplicar os 6 toques no seu mercado. Eu prospecto, qualifico e agendo. A negociação e o fechamento são seus.</p>
+  <a class="btn" href="https://cal.com/cadenciab2b/30min" target="_blank" rel="noopener">Agendar minha conversa de 30 minutos →</a>
+  <p style="margin:14px 0 0;font-size:14px">Ou acesse: <a class="plain" href="https://cal.com/cadenciab2b/30min" target="_blank" rel="noopener">cal.com/cadenciab2b/30min</a></p>
+</section>
+
+<footer>
+  <p class="signature">Não é falta de lead. É falta de rotina.</p>
+  <p style="margin:0">Daniela Zanetti · Fundadora da CadenciaB2B · <a href="https://cadenciab2b.com.br" target="_blank" rel="noopener" style="color:var(--brand)">cadenciab2b.com.br</a></p>
+</footer>
+
+</div>
+<script>
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.parentElement.cloneNode(true);
+      box.querySelectorAll('.copy').forEach(function(n){ n.remove(); });
+      var text = box.textContent.trim();
+      var done = function(){ btn.textContent = 'Copiado ✓'; setTimeout(function(){ btn.textContent = 'Copiar'; }, 1600); };
+      var fallback = function(){ try { var t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); } catch(e){} done(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+    });
+  });
+</script>
+</body>
+</html>
