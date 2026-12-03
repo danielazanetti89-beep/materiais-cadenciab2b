@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raio-X da dependência de indicação · CadenciaB2B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--marinho:#0F2340;--marinho2:#17304F;--coral:#F2643D;--creme:#F6F4EF;--linha:#E3DFD6;--cinza:#4A5464;--branco:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--creme);color:var(--marinho);font:16px/1.55 Inter,system-ui,sans-serif}
+  h1,h2,h3{font-family:Manrope,Inter,sans-serif;margin:0 0 .5em;line-height:1.2}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  .marca{display:flex;align-items:center;gap:10px;font:800 18px Manrope,sans-serif}
+  .marca b{color:var(--coral)}
+  /* capa */
+  .capa{background:var(--marinho);color:var(--creme);padding:36px 0 44px}
+  .capa h1{font-size:clamp(30px,5vw,44px);margin-top:36px;color:#fff}
+  .capa h1 span{color:var(--coral)}
+  .capa p{max-width:620px;color:#D8DDE6;font-size:18px}
+  .para{display:inline-block;margin-top:14px;padding:6px 12px;border:1px solid #3A5172;border-radius:999px;font-size:14px;color:#D8DDE6}
+  section{padding:36px 0;border-bottom:1px solid var(--linha)}
+  .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--marinho);color:#fff;align-items:center;justify-content:center;font:700 14px Manrope;margin-right:10px;vertical-align:middle}
+  h2{font-size:26px}
+  .apoio{color:var(--cinza)}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+  .passo{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:16px}
+  .passo strong{display:block;font-family:Manrope;margin-bottom:4px}
+  /* tabela */
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--linha);border-radius:12px;overflow:hidden}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--linha);text-align:left;font-size:15px}
+  th{background:var(--marinho2);color:#fff;font:700 13px Manrope;text-transform:uppercase;letter-spacing:.03em}
+  tr.exemplo td{background:#FBFAF7;color:var(--cinza);font-style:italic}
+  .tag{display:inline-block;font:700 11px Inter;font-style:normal;background:var(--marinho);color:#fff;padding:2px 7px;border-radius:4px;margin-right:6px;text-transform:uppercase}
+  input,select{width:100%;font:inherit;font-size:15px;padding:7px 8px;border:1px solid var(--linha);border-radius:6px;background:#fff;color:var(--marinho)}
+  input:focus,select:focus{outline:2px solid var(--coral);outline-offset:1px}
+  td.n{width:36px;color:var(--cinza);font-weight:600}
+  /* meses */
+  .meses{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:14px}
+  .mes{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:10px}
+  .mes label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+  .mes select{font-size:14px}
+  /* resultado */
+  .placar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+  .card{background:var(--marinho);color:#fff;border-radius:14px;padding:20px}
+  .card .rot{font-size:13px;color:#C9D2DF;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+  .card .val{font:800 46px Manrope;margin:6px 0 2px}
+  .card .val small{font-size:20px}
+  .card .sub{font-size:14px;color:#D8DDE6}
+  .barra{height:8px;background:#2B4466;border-radius:8px;overflow:hidden;margin-top:10px}
+  .barra i{display:block;height:100%;width:0;background:var(--coral);transition:width .3s}
+  .faixas{display:grid;gap:12px;margin-top:14px}
+  .faixa{background:#fff;border:1px solid var(--linha);border-left:6px solid var(--linha);border-radius:10px;padding:16px 18px}
+  .faixa.ativa{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}
+  .faixa h3{font-size:18px;margin-bottom:4px}
+  .faixa .intervalo{font:700 13px Manrope;color:var(--cinza);text-transform:uppercase;letter-spacing:.04em}
+  .faixa ol{margin:8px 0 0;padding-left:20px}
+  .faixa li{margin:4px 0}
+  .voce{display:none;font:700 12px Inter;background:var(--coral);color:var(--marinho);padding:3px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+  .faixa.ativa .voce{display:inline-block}
+  .nota{background:#fff;border:1px dashed var(--linha);border-radius:10px;padding:14px 16px;margin-top:16px;color:var(--cinza);font-size:15px}
+  .leitura{background:var(--marinho2);color:#fff;border-radius:14px;padding:20px 22px;margin-top:18px}
+  .leitura p{margin:.3em 0}
+  .leitura strong{color:#fff}
+  /* assinatura */
+  .assina{background:var(--marinho);color:var(--creme);padding:40px 0;margin-top:0}
+  .assina h2{color:#fff}
+  .btn{display:inline-block;background:var(--coral);color:var(--marinho);font:800 16px Manrope;padding:14px 22px;border-radius:10px;text-decoration:none;margin-top:10px;border:0;cursor:pointer}
+  .btn.sec{background:transparent;color:var(--marinho);border:2px solid var(--marinho);font-size:14px;padding:10px 16px}
+  .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  @media print{
+    body{background:#fff}
+    .acoes,.btn.sec{display:none}
+    section{break-inside:avoid-page;padding:20px 0}
+    .capa,.card,.leitura,.assina,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<header class="capa">
+  <div class="wrap">
+    <div class="marca">
+      <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="0" y="13" width="6" height="9" rx="1.5" fill="#F6F4EF"/><rect x="10" y="7" width="6" height="15" rx="1.5" fill="#F6F4EF"/><rect x="20" y="0" width="6" height="22" rx="1.5" fill="#F2643D"/></svg>
+      <span>Cadência <b>B2B</b></span>
+    </div>
+    <h1>Raio-X da dependência <span>de indicação</span></h1>
+    <p>Em 10 minutos você descobre quanto da sua carteira veio até você, quantos meses do último ano passaram sem cliente novo e o que fazer primeiro.</p>
+    <span class="para">Para sócios de empresas de serviços de TI que cresceram no boca a boca</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- COMO USAR -->
+<section>
+  <h2>Como usar em 2 minutos</h2>
+  <p class="apoio">Preencha nesta página mesmo. As contas são feitas sozinhas, e nada do que você digita sai do seu computador.</p>
+  <div class="passos">
+    <div class="passo"><strong>1. Liste</strong>Os seus 10 últimos clientes fechados, do mais recente para o mais antigo.</div>
+    <div class="passo"><strong>2. Marque</strong>Ao lado de cada um: veio até mim ou eu fui buscar?</div>
+    <div class="passo"><strong>3. Olhe o ano</strong>Marque, mês a mês, se entrou cliente novo nos últimos 12 meses.</div>
+    <div class="passo"><strong>4. Leia</strong>Veja a sua faixa e faça só o primeiro passo dela.</div>
+  </div>
+</section>
+
+<!-- 1. TABELA DE ORIGEM -->
+<section>
+  <h2><span class="num">1</span>A tabela de origem dos últimos 10 clientes</h2>
+  <p class="apoio"><strong>Veio até mim:</strong> indicação, parceiro que passou o contato, cliente antigo que voltou, alguém que te achou e chamou.<br>
+  <strong>Eu fui buscar:</strong> você ou o seu time escolheu a empresa e fez o primeiro contato (mensagem, ligação, e-mail, conversa puxada em evento).</p>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>#</th><th>Cliente</th><th>Mês em que fechou</th><th>Como chegou?</th></tr></thead>
+    <tbody id="linhas">
+      <tr class="exemplo"><td class="n">—</td><td><span class="tag">exemplo</span>Empresa de logística, 60 pessoas</td><td>Mar/2026</td><td>Veio até mim (indicação de um cliente)</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 2. MESES SEM CLIENTE -->
+<section>
+  <h2><span class="num">2</span>Os meses sem cliente novo no último ano</h2>
+  <p class="apoio">Para cada um dos últimos 12 meses: entrou pelo menos um cliente novo? Se você não lembra, use o financeiro: primeiro boleto ou primeira nota de cada cliente.</p>
+  <div class="meses" id="meses"></div>
+</section>
+
+<!-- 3. RESULTADO -->
+<section>
+  <h2><span class="num">3</span>A conta da dependência</h2>
+  <p class="apoio">Dependência de indicação = clientes que vieram até você ÷ clientes que você marcou × 100.</p>
+  <div class="placar">
+    <div class="card">
+      <div class="rot">Dependência</div>
+      <div class="val" id="pct">–</div>
+      <div class="sub" id="pctSub">Marque a origem dos clientes na tabela.</div>
+      <div class="barra"><i id="pctBarra"></i></div>
+    </div>
+    <div class="card">
+      <div class="rot">Meses sem cliente novo</div>
+      <div class="val" id="secos">–</div>
+      <div class="sub" id="secosSub">Marque os 12 meses acima.</div>
+      <div class="barra"><i id="secosBarra"></i></div>
+    </div>
+  </div>
+  <div class="leitura" id="leitura" hidden></div>
+</section>
+
+<!-- 4. COMO LER -->
+<section>
+  <h2><span class="num">4</span>Como ler o resultado e o que fazer primeiro</h2>
+  <p class="apoio">A sua faixa fica marcada quando a tabela estiver preenchida. Faça só o primeiro passo esta semana; o segundo, só depois.</p>
+  <div class="faixas">
+    <div class="faixa" id="f1">
+      <div class="intervalo">80% a 100% veio até você</div>
+      <h3>A agenda comercial está nas mãos de outra pessoa <span class="voce">sua faixa</span></h3>
+      <p class="apoio" style="margin:0">A carteira foi bem atendida, tanto que os clientes indicam. Mas quando o próximo cliente chega depende de quem indica, não de você.</p>
+      <ol>
+        <li><strong>Primeiro:</strong> olhe os 3 clientes de que você mais gosta na tabela e escreva o que eles têm em comum (setor, tamanho, quem decidiu, qual problema resolveu). Esse é o perfil para ir buscar.</li>
+        <li>Depois: reserve um bloco fixo de 1 hora na agenda, toda semana, só para escolher empresas com esse perfil e fazer o primeiro contato.</li>
+      </ol>
+    </div>
+    <div class="faixa" id="f2">
+      <div class="intervalo">50% a 79% veio até você</div>
+      <h3>Você já sabe buscar, mas não tem dia certo para isso <span class="voce">sua faixa</span></h3>
+      <p class="apoio" style="margin:0">Parte dos clientes veio de você. O mais comum aqui é a prospecção acontecer quando sobra tempo, e parar quando o projeto aperta.</p>
+      <ol>
+        <li><strong>Primeiro:</strong> pegue os clientes que você foi buscar e anote como foi o primeiro contato (canal, mensagem, quem você abordou). O que funcionou uma vez é o seu ponto de partida.</li>
+        <li>Depois: transforme isso em rotina com dia e hora fixos e um número de contatos por semana que você consiga manter, mesmo em semana cheia.</li>
+      </ol>
+    </div>
+    <div class="faixa" id="f3">
+      <div class="intervalo">0% a 49% veio até você</div>
+      <h3>A maior parte da agenda já depende de você <span class="voce">sua faixa</span></h3>
+      <p class="apoio" style="margin:0">Você já tem um jeito próprio de trazer cliente. O risco agora é não saber o que está funcionando e o que está gastando tempo.</p>
+      <ol>
+        <li><strong>Primeiro:</strong> anote, toda sexta, quantos contatos foram feitos, quantas conversas viraram reunião e quantas reuniões viraram proposta. Quatro semanas bastam para ver onde trava.</li>
+        <li>Depois: peça indicação de forma ativa a cada projeto entregue. Indicação pedida tem data; indicação esperada, não.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="nota" id="notaMeses"><strong>Os meses sem cliente pesam junto.</strong>
+    0 a 2 meses: o fluxo está regular, mesmo que dependa de indicação. ·
+    3 a 5 meses: houve buracos; veja se eles coincidem com meses de projeto cheio. ·
+    6 meses ou mais: metade do ano sem entrada; trate o primeiro passo da sua faixa como prioridade desta semana.</div>
+
+  <div class="acoes">
+    <button class="btn sec" onclick="window.print()">Salvar em PDF / imprimir</button>
+    <button class="btn sec" onclick="limpar()">Limpar tudo</button>
+  </div>
+</section>
+</main>
+
+<!-- ASSINATURA -->
+<footer class="assina">
+  <div class="wrap">
+    <div class="marca" style="margin-bottom:18px">
+      <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="0" y="13" width="6" height="9" rx="1.5" fill="#F6F4EF"/><rect x="10" y="7" width="6" height="15" rx="1.5" fill="#F6F4EF"/><rect x="20" y="0" width="6" height="22" rx="1.5" fill="#F2643D"/></svg>
+      <span>Cadência <b>B2B</b></span>
+    </div>
+    <h2>Daniela Zanetti</h2>
+    <p style="max-width:620px;color:#D8DDE6">Se quiser olhar o seu resultado junto, separo 30 minutos para conversarmos sobre a sua faixa e o primeiro passo. Sem apresentação de proposta.</p>
+    <a class="btn" href="https://cal.com/cadenciab2b/30min" target="_blank" rel="noopener">Marcar a conversa de 30 minutos</a>
+  </div>
+</footer>
+
+<script>
+const MESES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+const tbody=document.getElementById("linhas");
+for(let i=1;i<=10;i++){
+  tbody.insertAdjacentHTML("beforeend",
+  `<tr><td class="n">${i}</td>
+   <td><input aria-label="Cliente ${i}" placeholder="Nome ou apelido do cliente"></td>
+   <td><input aria-label="Mês em que fechou ${i}" placeholder="mês/ano"></td>
+   <td><select aria-label="Como chegou ${i}" class="origem"><option value="">Escolha…</option><option value="veio">Veio até mim</option><option value="busquei">Eu fui buscar</option></select></td></tr>`);
+}
+// últimos 12 meses a partir do mês atual
+const box=document.getElementById("meses"), hoje=new Date();
+for(let k=12;k>=1;k--){
+  const d=new Date(hoje.getFullYear(),hoje.getMonth()-k,1);
+  const nome=`${MESES[d.getMonth()]}/${String(d.getFullYear()).slice(2)}`;
+  box.insertAdjacentHTML("beforeend",
+  `<div class="mes"><label>${nome}</label><select class="mesSel" aria-label="Cliente novo em ${nome}"><option value="">—</option><option value="sim">Teve cliente novo</option><option value="nao">Sem cliente novo</option></select></div>`);
+}
+const $=id=>document.getElementById(id);
+function calc(){
+  const o=[...document.querySelectorAll(".origem")].map(s=>s.value).filter(Boolean);
+  const veio=o.filter(v=>v==="veio").length, total=o.length;
+  const m=[...document.querySelectorAll(".mesSel")].map(s=>s.value).filter(Boolean);
+  const secos=m.filter(v=>v==="nao").length;
+  ["f1","f2","f3"].forEach(id=>$(id).classList.remove("ativa"));
+  let pct=null;
+  if(total){
+    pct=Math.round(veio/total*100);
+    $("pct").innerHTML=pct+"<small>%</small>";
+    $("pctSub").textContent=`${veio} de ${total} clientes vieram até você`+(total<10?` (faltam ${10-total} na tabela)`:"");
+    $("pctBarra").style.width=pct+"%";
+    $(pct>=80?"f1":pct>=50?"f2":"f3").classList.add("ativa");
+  }else{$("pct").textContent="–";$("pctSub").textContent="Marque a origem dos clientes na tabela.";$("pctBarra").style.width=0}
+  if(m.length){
+    $("secos").innerHTML=secos+"<small> de "+m.length+"</small>";
+    $("secosSub").textContent=m.length<12?`Faltam ${12-m.length} meses para marcar`:"meses do último ano sem entrada de cliente";
+    $("secosBarra").style.width=(secos/12*100)+"%";
+  }else{$("secos").textContent="–";$("secosSub").textContent="Marque os 12 meses acima.";$("secosBarra").style.width=0}
+  const L=$("leitura");
+  if(pct!==null&&m.length===12&&total>=5){
+    const faixa=pct>=80?"a agenda comercial está nas mãos de outra pessoa":pct>=50?"você já sabe buscar, mas não tem dia certo para isso":"a maior parte da agenda já depende de você";
+    const peso=secos>=6?"Com metade do ano ou mais sem cliente novo, o primeiro passo da sua faixa é para esta semana.":secos>=3?"Houve meses sem entrada: confira se coincidem com os meses de projeto mais cheio.":"O fluxo do ano foi regular. Vale entender o que o sustenta antes que ele mude.";
+    L.innerHTML=`<p><strong>Sua leitura:</strong> ${pct}% dos clientes vieram até você e ${secos} dos últimos 12 meses passaram sem cliente novo.</p><p>Faixa: ${faixa}. ${peso}</p>`;
+    L.hidden=false;
+  }else L.hidden=true;
+}
+document.addEventListener("change",calc);
+function limpar(){document.querySelectorAll("input,select").forEach(e=>e.value="");calc()}
+</script>
+</body>
+</html>
