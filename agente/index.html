@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente de lista · CadenciaB2B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--marinho:#0F2340;--marinho2:#17304F;--coral:#F2643D;--creme:#F6F4EF;--linha:#E3DFD6;--cinza:#4A5464;--branco:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--creme);color:var(--marinho);font:16px/1.55 Inter,system-ui,sans-serif}
+  h1,h2,h3{font-family:Manrope,Inter,sans-serif;margin:0 0 .5em;line-height:1.2}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  .marca{display:flex;align-items:center;gap:10px;font:800 18px Manrope,sans-serif}
+  .marca b{color:var(--coral)}
+  .capa{background:var(--marinho);color:var(--creme);padding:36px 0 44px}
+  .capa h1{font-size:clamp(30px,5vw,44px);margin-top:36px;color:#fff}
+  .capa h1 span{color:var(--coral)}
+  .capa p{max-width:640px;color:#D8DDE6;font-size:18px}
+  .para{display:inline-block;margin-top:14px;padding:6px 12px;border:1px solid #3A5172;border-radius:999px;font-size:14px;color:#D8DDE6}
+  section{padding:36px 0;border-bottom:1px solid var(--linha)}
+  .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--marinho);color:#fff;align-items:center;justify-content:center;font:700 14px Manrope;margin-right:10px;vertical-align:middle}
+  h2{font-size:26px}
+  h3{font-size:18px}
+  .apoio{color:var(--cinza)}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+  .passo{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:16px}
+  .passo strong{display:block;font-family:Manrope;margin-bottom:4px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--linha);border-radius:12px;overflow:hidden;margin-top:14px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--linha);text-align:left;font-size:15px;vertical-align:top}
+  th{background:var(--marinho2);color:#fff;font:700 13px Manrope;text-transform:uppercase;letter-spacing:.03em}
+  td.nao{color:var(--cinza)}
+  tr.exemplo td{background:#FBFAF7;color:var(--cinza);font-style:italic}
+  .tag{display:inline-block;font:700 11px Inter;font-style:normal;background:var(--marinho);color:#fff;padding:2px 7px;border-radius:4px;margin-right:6px;text-transform:uppercase}
+  input[type=text],input[type=number],textarea{width:100%;font:inherit;font-size:15px;padding:8px;border:1px solid var(--linha);border-radius:6px;background:#fff;color:var(--marinho)}
+  textarea{min-height:44px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--coral);outline-offset:1px}
+  .campos{display:grid;gap:12px;margin-top:14px}
+  .duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .campo{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px 16px}
+  .campo label.t{display:block;font:700 15px Manrope;margin-bottom:2px}
+  .campo .dica{font-size:14px;color:var(--cinza);margin:0 0 8px}
+  .campo .ex{font-size:14px;color:var(--cinza);font-style:italic;margin:0 0 8px}
+  .opcoes{display:flex;flex-wrap:wrap;gap:8px}
+  .opcoes label{display:flex;gap:8px;align-items:center;background:var(--creme);border:1px solid var(--linha);border-radius:8px;padding:8px 12px;font-size:15px;cursor:pointer}
+  .opcoes input,.lista input{width:18px;height:18px;accent-color:#F2643D}
+  .lista{display:grid;gap:8px;margin-top:14px}
+  .lista label{display:grid;grid-template-columns:28px 1fr;gap:10px;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:12px 14px;cursor:pointer}
+  .lista input{margin-top:3px}
+  .lista b{font-family:Manrope}
+  .lista span{display:block;color:var(--cinza);font-size:14px}
+  .nota{background:#fff;border:1px dashed var(--linha);border-radius:10px;padding:14px 16px;margin-top:16px;color:var(--cinza);font-size:15px}
+  .nota strong{color:var(--marinho)}
+  .alerta{background:#fff;border-left:6px solid var(--coral);border-radius:10px;padding:14px 16px;margin-top:16px;font-size:15px}
+  .agente{background:var(--marinho);color:#E8ECF2;border-radius:14px;padding:22px;margin-top:16px;white-space:pre-wrap;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;max-height:520px;overflow:auto}
+  .agente mark{background:none;color:var(--coral);font-weight:700}
+  .btn{display:inline-block;background:var(--coral);color:var(--marinho);font:800 16px Manrope;padding:14px 22px;border-radius:10px;text-decoration:none;margin-top:10px;border:0;cursor:pointer}
+  .btn.sec{background:transparent;color:var(--marinho);border:2px solid var(--marinho);font-size:14px;padding:10px 16px}
+  .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .faixas{display:grid;gap:12px;margin-top:14px}
+  .faixa{background:#fff;border:1px solid var(--linha);border-left:6px solid var(--marinho);border-radius:10px;padding:16px 18px}
+  .faixa.b{border-left-color:var(--cinza)}
+  .faixa.c{border-left-color:var(--linha)}
+  .faixa .intervalo{font:700 13px Manrope;color:var(--cinza);text-transform:uppercase;letter-spacing:.04em}
+  .prompts{counter-reset:p;display:grid;gap:8px;margin-top:14px}
+  .prompts div{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:12px 14px 12px 46px;position:relative}
+  .prompts div::before{counter-increment:p;content:counter(p);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--marinho);color:#fff;font:700 12px Manrope;display:flex;align-items:center;justify-content:center}
+  .prompts mark{background:none;color:var(--marinho);font-weight:700;text-decoration:underline;text-decoration-color:var(--coral)}
+  .assina{background:var(--marinho);color:var(--creme);padding:48px 0 52px}
+  .assina h2{color:#fff}
+  /* banner do método */
+  .olho{font:800 13px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin:22px 0 10px}
+  .assina .titulo{font:800 clamp(28px,4.6vw,40px)/1.15 Manrope;color:#fff;margin:0 0 12px;max-width:720px}
+  .assina .titulo span{color:var(--coral)}
+  .assina .lead{max-width:680px;color:#D8DDE6;font-size:18px;margin:0}
+  .trilha{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:28px 0 30px;counter-reset:e}
+  .etapa{position:relative;background:var(--marinho2);border:1px solid #2B4466;border-radius:12px;padding:16px 14px 14px}
+  .etapa .n{display:flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;font:800 14px Manrope;background:#2B4466;color:#C9D2DF;margin-bottom:10px}
+  .etapa b{display:block;font:800 16px/1.25 Manrope;color:#fff;margin-bottom:4px}
+  .etapa small{display:block;font-size:13px;line-height:1.45;color:#AEB9C9}
+  .etapa .st{display:inline-block;margin-top:10px;font:700 11px Inter;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:4px;background:#2B4466;color:#C9D2DF}
+  .etapa.feita{border-color:var(--coral);background:#1B3556}
+  .etapa.feita .n{background:var(--coral);color:var(--marinho)}
+  .etapa.feita .st{background:var(--coral);color:var(--marinho)}
+  /* próximo passo: dois cartões, como nos materiais da Demanda Infinita */
+  .prox{max-width:1080px;margin:0 auto;padding:52px 16px 56px}
+  .prox-cab{text-align:center;margin-bottom:24px}
+  .prox-cab small{display:inline-block;font:800 12px Manrope;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);margin-bottom:8px}
+  .prox-cab h2{margin:0;font-size:clamp(24px,3.6vw,32px);letter-spacing:-.02em}
+  .prox-prova{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:10px;font:600 14px Inter;color:var(--cinza)}
+  .prox-prova b{font:800 18px Manrope;color:var(--coral)}
+  .prox-grade{display:grid;gap:18px;grid-template-columns:1fr}
+  @media(min-width:820px){.prox-grade{grid-template-columns:1fr 1fr}}
+  .prox-b{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--marinho);text-decoration:none;box-shadow:0 14px 34px rgba(15,35,64,.28);transition:transform .18s ease,box-shadow .18s ease}
+  .prox-b:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(15,35,64,.36)}
+  .prox-banner{aspect-ratio:3/2;padding:26px 26px 22px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(120% 90% at 100% 0%,#24426B 0%,var(--marinho2) 45%,var(--marinho) 100%);border-bottom:1px solid #2B4466}
+  .pb-olho{font:800 12px Manrope;letter-spacing:.14em;text-transform:uppercase;color:#AEB9C9}
+  .pb-tit{font:800 clamp(24px,3vw,30px)/1.15 Manrope;color:#fff}
+  .pb-tit span{color:var(--coral)}
+  .pb-lista{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+  .pb-lista li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:#E8ECF2;font-size:15px}
+  .pb-lista li::before{content:"";width:20px;height:20px;border-radius:50%;margin-top:1px;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230F2340' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+  .pb-chat{display:grid;gap:10px;margin-top:4px}
+  .pb-chat p{margin:0;max-width:82%;padding:10px 14px;border-radius:14px;font-size:14.5px;line-height:1.4}
+  .pb-chat .eu{background:#2B4466;color:#E8ECF2;border-bottom-left-radius:4px}
+  .pb-chat .ela{justify-self:end;background:var(--creme);color:var(--marinho);border-bottom-right-radius:4px}
+  .prox-p{padding:16px 18px 20px;text-align:center;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:flex-end}
+  .prox-p .t{color:rgba(255,255,255,.78);font-size:14.5px;line-height:1.45}
+  .prox-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:800 16.5px Manrope;padding:15px 26px;border-radius:999px}
+  .prox-call .prox-btn{background:var(--coral);color:var(--marinho)}
+  .prox-call:hover .prox-btn{background:#F7835F}
+  .prox-zap .prox-btn{background:#25D366;color:#04180f}
+  .prox-zap:hover .prox-btn{background:#4be083}
+  @media (max-width:520px){.prox-banner{aspect-ratio:auto}}
+  @media (max-width:760px){.trilha{grid-template-columns:1fr 1fr}}
+  @media print{.prox-b,.etapa{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  @media print{
+    body{background:#fff}
+    .acoes,.btn.sec{display:none}
+    .agente{max-height:none}
+    section{padding:20px 0}
+    .capa,.agente,.assina,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <div class="wrap">
+    <div class="marca">
+      <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="0" y="13" width="6" height="9" rx="1.5" fill="#F6F4EF"/><rect x="10" y="7" width="6" height="15" rx="1.5" fill="#F6F4EF"/><rect x="20" y="0" width="6" height="22" rx="1.5" fill="#F2643D"/></svg>
+      <span>Cadência <b>B2B</b></span>
+    </div>
+    <h1>Agente de lista: <span>monte sua lista com IA sem dado inventado</span></h1>
+    <p>Você preenche o seu cliente ideal nesta página e ela escreve as instruções de um agente para o Claude. Ele busca empresas nos dados públicos do CNPJ da Receita Federal, filtra por CNAE, porte e região e procura um motivo para você falar com cada uma. Cada informação vem com fonte e data.</p>
+    <span class="para">Para sócios de empresas de serviços de TI que querem uma lista com motivo para ligar, não só nomes</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>Como usar em 2 minutos</h2>
+  <p class="apoio">Tudo o que você digita fica no seu computador. Nada é enviado.</p>
+  <div class="passos">
+    <div class="passo"><strong>1. Preencha o bloco 1</strong>Seu cliente ideal em 1 página. Sem ele, a IA devolve "qualquer empresa".</div>
+    <div class="passo"><strong>2. Marque os filtros e os sinais</strong>Blocos 2 e 3. Eles entram sozinhos nas instruções.</div>
+    <div class="passo"><strong>3. Copie o agente</strong>No Claude, crie um Projeto, cole o texto em "Instruções do projeto" e deixe a busca na web ligada.</div>
+    <div class="passo"><strong>4. Peça a lista</strong>Escreva "Comece pelo passo 1". Antes de ligar para qualquer empresa, confira à mão (bloco 5).</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>Seu cliente ideal em 1 página, antes de qualquer busca</h2>
+  <p class="apoio">Pense nos seus 3 melhores clientes. A lista nasce do que eles têm em comum, não de um filtro genérico.</p>
+  <div class="campos">
+    <div class="campo"><label class="t" for="servico">O que você vende</label>
+      <p class="ex"><span class="tag">exemplo</span>Suporte e gestão de TI terceirizada, backup e segurança para escritórios</p>
+      <textarea id="servico" placeholder="Em uma linha, o serviço que você quer vender mais"></textarea></div>
+    <div class="campo"><label class="t" for="setor">Tipo de empresa que você atende melhor</label>
+      <p class="ex"><span class="tag">exemplo</span>Escritórios de contabilidade e de advocacia com mais de uma sala</p>
+      <textarea id="setor" placeholder="Setor, tipo de operação, o que eles têm em comum"></textarea></div>
+    <div class="duas">
+      <div class="campo"><label class="t" for="func">Número de funcionários</label>
+        <p class="ex"><span class="tag">exemplo</span>20 a 150</p>
+        <input type="text" id="func" placeholder="Faixa que costuma dar certo"></div>
+      <div class="campo"><label class="t" for="anos">Tempo mínimo de CNPJ (anos)</label>
+        <p class="ex"><span class="tag">exemplo</span>3</p>
+        <input type="number" id="anos" min="0" placeholder="Ex.: 3"></div>
+    </div>
+    <div class="campo"><label class="t" for="decisor">Quem decide a compra</label>
+      <p class="ex"><span class="tag">exemplo</span>Sócio-administrador ou gerente administrativo; em empresas maiores, coordenador de TI</p>
+      <textarea id="decisor" placeholder="Cargo de quem assina, não de quem atende o telefone"></textarea></div>
+    <div class="campo"><label class="t" for="nao">Quem não entra na lista</label>
+      <p class="ex"><span class="tag">exemplo</span>Empresa com time de TI interno grande; quem só compra por menor preço; quem já é meu cliente ou ex-cliente</p>
+      <textarea id="nao" placeholder="Até 5 regras de exclusão"></textarea></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>O filtro de empresas: CNAE, porte e região</h2>
+  <p class="apoio">Estes três campos existem nos dados públicos do CNPJ da Receita Federal. É por eles que o agente encontra empresas de verdade, em vez de inventar nomes.</p>
+
+  <div class="campos">
+    <div class="campo"><label class="t" for="cnae">CNAEs das empresas que você quer atender</label>
+      <p class="dica">O CNAE diz a atividade da empresa. Para achar o código, busque a atividade em <a href="https://concla.ibge.gov.br/busca-online-cnae.html" target="_blank" rel="noopener">concla.ibge.gov.br</a> ou abra o cartão CNPJ de um bom cliente seu e copie o código de lá.</p>
+      <p class="ex"><span class="tag">exemplo</span>6920-6/01 Atividades de contabilidade · 6911-7/01 Serviços advocatícios</p>
+      <textarea id="cnae" placeholder="Um código por linha, com a descrição"></textarea></div>
+
+    <div class="campo"><label class="t">Porte na Receita Federal</label>
+      <p class="dica">O porte da Receita depende do faturamento declarado, não do número de funcionários. Na dúvida, marque mais de um e filtre pelos funcionários no LinkedIn.</p>
+      <div class="opcoes">
+        <label><input type="checkbox" class="porte" value="01 Microempresa (até R$ 360 mil/ano)">Microempresa (ME)</label>
+        <label><input type="checkbox" class="porte" value="03 Empresa de pequeno porte (até R$ 4,8 milhões/ano)" checked>Pequeno porte (EPP)</label>
+        <label><input type="checkbox" class="porte" value="05 Demais (acima do limite de EPP)" checked>Demais</label>
+      </div></div>
+
+    <div class="campo"><label class="t" for="regiao">Região</label>
+      <p class="ex"><span class="tag">exemplo</span>SP: Santos, São Vicente, Guarujá e Praia Grande</p>
+      <textarea id="regiao" placeholder="UF e municípios onde você atende bem"></textarea></div>
+  </div>
+
+  <h3 style="margin-top:26px">Onde o agente procura, e o que cada fonte tem</h3>
+  <table>
+    <tr><th>Fonte</th><th>Tem</th><th>Não tem</th></tr>
+    <tr><td><b>Dados abertos do CNPJ</b> (Receita Federal)<br><a href="https://arquivos.receitafederal.gov.br/dados/cnpj/dados_abertos_cnpj/" target="_blank" rel="noopener">arquivos.receitafederal.gov.br</a></td>
+        <td>Razão social, CNPJ, situação cadastral, CNAE principal e secundários, porte, data de abertura, município e UF, quadro de sócios</td>
+        <td class="nao">Número de funcionários, faturamento real, fornecedor de TI atual, nome de quem decide a TI</td></tr>
+    <tr><td><b>Casa dos Dados</b><br><a href="https://casadosdados.com.br" target="_blank" rel="noopener">casadosdados.com.br</a></td>
+        <td>Busca na base da Receita por CNAE, UF, município e situação. Grátis, com limite de resultados</td>
+        <td class="nao">O mesmo que a Receita não tem</td></tr>
+    <tr><td><b>BrasilAPI e Minha Receita</b><br><a href="https://brasilapi.com.br" target="_blank" rel="noopener">brasilapi.com.br</a> · <a href="https://minhareceita.org" target="_blank" rel="noopener">minhareceita.org</a></td>
+        <td>Consulta de um CNPJ por vez, grátis: situação, CNAE, endereço, sócios</td>
+        <td class="nao">Busca por filtro em grande volume</td></tr>
+    <tr><td><b>Tabela CNAE do IBGE</b><br><a href="https://concla.ibge.gov.br/busca-online-cnae.html" target="_blank" rel="noopener">concla.ibge.gov.br</a></td>
+        <td>O código e a descrição oficial de cada atividade</td>
+        <td class="nao">Empresas</td></tr>
+    <tr><td><b>LinkedIn, site da empresa, notícias, portais de vagas, Reclame Aqui</b></td>
+        <td>Número de funcionários, vagas, quem decide, expansão, reclamações</td>
+        <td class="nao">Garantia de que está atualizado: sempre conferir a data</td></tr>
+  </table>
+  <div class="alerta"><strong>Atenção ao telefone e ao e-mail do cadastro do CNPJ.</strong> Muitas vezes são do escritório de contabilidade que abriu a empresa, não de quem decide. O agente não usa esses contatos como contato do decisor.</div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Os sinais públicos de que a empresa pode trocar de fornecedor</h2>
+  <p class="apoio">Quase toda empresa do seu perfil já tem alguém cuidando da TI, seja um fornecedor, um sobrinho ou um funcionário que "entende de computador". Uma empresa sem nenhuma mudança acontecendo tem pouco motivo para te ouvir agora. Marque os sinais que o agente deve procurar. O sinal encontrado vira o assunto da sua primeira mensagem.</p>
+  <div class="lista">
+    <label><input type="checkbox" class="sig" checked value="vaga aberta de TI, suporte ou infraestrutura"><div><b>Vaga de TI ou suporte aberta</b><span>Onde ver: aba Vagas do LinkedIn, Gupy, site da empresa. Pode indicar time sobrecarregado ou saída do fornecedor.</span></div></label>
+    <label><input type="checkbox" class="sig" checked value="nova filial ou mudança de endereço"><div><b>Nova filial ou mudança de endereço</b><span>Onde ver: nos dados do CNPJ, uma filial nova aparece como estabelecimento com data de abertura recente. Também no site e nas notícias.</span></div></label>
+    <label><input type="checkbox" class="sig" checked value="troca de gestor ou entrada de sócio novo"><div><b>Gestor novo ou sócio novo</b><span>Onde ver: LinkedIn ("começou há poucos meses") e quadro de sócios na Receita. Quem chega costuma revisar contratos.</span></div></label>
+    <label><input type="checkbox" class="sig" checked value="crescimento do time"><div><b>Time crescendo</b><span>Onde ver: número de funcionários e posts de contratação no LinkedIn.</span></div></label>
+    <label><input type="checkbox" class="sig" value="troca de sistema, ERP ou migração para nuvem"><div><b>Troca de sistema, ERP ou ida para nuvem</b><span>Onde ver: vagas e posts que citam a ferramenta nova.</span></div></label>
+    <label><input type="checkbox" class="sig" value="reclamação pública de sistema fora do ar ou lento"><div><b>Reclamação pública de sistema fora do ar ou lento</b><span>Onde ver: Reclame Aqui e comentários nas redes da empresa.</span></div></label>
+    <label><input type="checkbox" class="sig" value="exigência nova de segurança, LGPD, auditoria ou certificação no setor"><div><b>Exigência nova no setor</b><span>Onde ver: notícias do setor e comunicados da empresa (segurança, LGPD, auditoria, certificação).</span></div></label>
+  </div>
+  <div class="nota"><strong>Fica de fora de propósito:</strong> "contrato com o fornecedor atual perto de vencer". Isso não é público, e a IA tende a adivinhar. Você descobre perguntando na conversa.</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>A coluna de fonte e data, e o seu agente pronto</h2>
+  <p class="apoio">Esta é a regra que separa a lista de uma lista inventada: toda informação vem com o link e a data do fato. Sem fonte, o agente escreve "não encontrado" e segue em frente.</p>
+  <table>
+    <tr><th>Empresa</th><th>Porte</th><th>Sinal</th><th>Fonte</th><th>Data do fato</th><th>Prior.</th></tr>
+    <tr class="exemplo"><td><span class="tag">exemplo</span>Contábil Alfa (fictícia)</td><td>EPP · 40 no LinkedIn</td><td>Vaga de analista de suporte</td><td>LinkedIn Vagas</td><td>nov/2026</td><td>A</td></tr>
+    <tr class="exemplo"><td><span class="tag">exemplo</span>Advocacia Beta (fictícia)</td><td>Demais · 25 no LinkedIn</td><td>não encontrado</td><td>—</td><td>—</td><td>B</td></tr>
+  </table>
+  <p class="apoio" style="margin-top:14px">A tabela completa que o agente entrega tem estas colunas: Empresa · CNPJ · CNAE · Porte · Município/UF · Abertura · Funcionários (LinkedIn) · Cargo de quem decide · Sinal · Fonte · Data do fato · Consultado em · Prioridade.</p>
+
+  <div class="duas" style="margin-top:14px">
+    <div class="campo"><label class="t" for="qtd">Quantas empresas por rodada</label>
+      <p class="dica">Comece pequeno: 20 empresas conferidas valem mais que 200 sem conferência.</p>
+      <input type="number" id="qtd" min="5" value="20"></div>
+  </div>
+
+  <h3 style="margin-top:22px">Suas instruções do agente</h3>
+  <p class="apoio">O texto abaixo se monta sozinho com o que você preencheu. As partes em coral são as suas respostas.</p>
+  <div class="agente" id="agente"></div>
+  <div class="acoes">
+    <button class="btn" id="copiar">Copiar as instruções</button>
+    <button class="btn sec" id="baixar">Baixar em .txt</button>
+    <button class="btn sec" onclick="window.print()">Salvar em PDF / imprimir</button>
+  </div>
+  <div class="nota"><strong>No Claude:</strong> Projetos → Novo projeto → "Instruções do projeto" → cole o texto. Na conversa, confira se a busca na web está ligada e escreva "Comece pelo passo 1". Sem busca na web, baixe uma lista na Casa dos Dados e anexe na conversa: o agente trabalha só com ela.</div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>O que conferir à mão antes de ligar</h2>
+  <p class="apoio">A IA pesquisa. Quem confere e liga é você. Faça esta checagem em cada empresa de prioridade A antes do primeiro contato. Leva cerca de 3 minutos por empresa.</p>
+  <div class="lista">
+    <label><input type="checkbox"><div><b>O CNPJ está ativo</b><span>Consulte o CNPJ na BrasilAPI, na Casa dos Dados ou no comprovante da Receita.</span></div></label>
+    <label><input type="checkbox"><div><b>A empresa cabe no seu cliente ideal</b><span>CNAE, região e número de funcionários batem com o bloco 1.</span></div></label>
+    <label><input type="checkbox"><div><b>O link do sinal abre e a data é recente</b><span>Abra a fonte. Se o fato tem mais de 6 meses ou o link não abre, o sinal não vale.</span></div></label>
+    <label><input type="checkbox"><div><b>Quem decide ainda está no cargo</b><span>Veja o perfil no LinkedIn. Gente troca de empresa, e a lista não fica sabendo.</span></div></label>
+    <label><input type="checkbox"><div><b>O contato foi obtido de forma legítima e conferido</b><span>Nada de e-mail montado por palpite (nome.sobrenome@). Telefone e e-mail do cadastro do CNPJ não são do decisor.</span></div></label>
+    <label><input type="checkbox"><div><b>Não é cliente, ex-cliente, parceiro nem pediu para não ser contatado</b><span>Cruze com a sua base antes de abordar.</span></div></label>
+    <label><input type="checkbox"><div><b>Você sabe dizer em 1 frase por que vai falar com essa empresa agora</b><span>Se não sabe, ela volta para a prioridade B.</span></div></label>
+  </div>
+  <div class="nota"><strong>LGPD:</strong> os dados do CNPJ são públicos, mas o nome e o contato de uma pessoa continuam sendo dados pessoais. Use só para contato profissional ligado ao seu serviço, diga de onde veio o contato se a pessoa perguntar e ofereça sempre a opção de não receber mais mensagens.</div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Como ler a lista que o agente devolve</h2>
+  <p class="apoio">Estas faixas são uma orientação de trabalho, não resultado de pesquisa.</p>
+  <div class="faixas">
+    <div class="faixa"><div class="intervalo">Prioridade A</div><h3>No perfil, com sinal conferido</h3>Essas empresas vão primeiro para a sua cadência. O sinal é o assunto da primeira mensagem.</div>
+    <div class="faixa b"><div class="intervalo">Prioridade B</div><h3>No perfil, sem sinal encontrado</h3>Ficam na lista. Rode o agente de novo em 30 dias só com elas: sinais aparecem.</div>
+    <div class="faixa c"><div class="intervalo">Prioridade C</div><h3>Ficou dúvida</h3>Porte, atividade ou situação não batem. Confira à mão ou tire da lista.</div>
+  </div>
+  <div class="nota"><strong>Se de cada 20 empresas menos de 3 vierem como A:</strong> o problema quase nunca é a IA. Ou o CNAE está largo demais, ou os sinais escolhidos são difíceis de ver de fora. Volte aos blocos 2 e 3 e aperte um dos dois.</div>
+</section>
+
+<section>
+  <h2><span class="num">★</span>Bônus: o que a IA responde quando o decisor pesquisa a sua empresa</h2>
+  <p class="apoio">Muitos decisores já pesquisam fornecedores com IA antes de responder a uma mensagem. Faça estas perguntas no Claude, no ChatGPT e no Gemini, com a busca na web ligada, e anote o que aparece.</p>
+  <div class="duas" style="margin-top:14px">
+    <div class="campo"><label class="t" for="empresa">Nome da sua empresa</label><input type="text" id="empresa" placeholder="Como aparece no site"></div>
+    <div class="campo"><label class="t" for="cidade">Sua cidade</label><input type="text" id="cidade" placeholder="Ex.: Santos"></div>
+  </div>
+  <div class="prompts" id="prompts"></div>
+  <table>
+    <tr><th>Se a IA…</th><th>Ajuste primeiro</th></tr>
+    <tr><td>Não encontra a sua empresa</td><td>Uma página no site que diga o serviço, a cidade e o tipo de cliente, com o mesmo nome do LinkedIn e do Google.</td></tr>
+    <tr><td>Descreve um serviço que você não oferece mais</td><td>Atualize o site, a página da empresa no LinkedIn e o perfil no Google.</td></tr>
+    <tr><td>Só cita concorrentes</td><td>Publique os setores que você atende e casos, com autorização do cliente.</td></tr>
+    <tr><td>Inventa informação sobre você</td><td>Anote e corrija na fonte que ela citar. Se não citou fonte, a informação está fraca na internet.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>O que fazer primeiro</h2>
+  <div class="passos">
+    <div class="passo"><strong>Hoje</strong>Preencha o bloco 1, copie o agente e peça 20 empresas.</div>
+    <div class="passo"><strong>Esta semana</strong>Confira à mão as empresas de prioridade A (bloco 5).</div>
+    <div class="passo"><strong>Na semana que vem</strong>Escolha as 5 com o sinal mais recente e escreva a primeira mensagem a partir do sinal.</div>
+  </div>
+</section>
+</main>
+
+<footer class="assina">
+  <div class="wrap">
+    <div class="marca" style="margin-bottom:18px">
+      <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="0" y="13" width="6" height="9" rx="1.5" fill="#F6F4EF"/><rect x="10" y="7" width="6" height="15" rx="1.5" fill="#F6F4EF"/><rect x="20" y="0" width="6" height="22" rx="1.5" fill="#F2643D"/></svg>
+      <span>Cadência <b>B2B</b></span>
+    </div>
+    <div class="olho">Método Cadência B2B</div>
+    <h2 class="titulo">Você acabou de fazer <span>2 das 5 etapas</span> do método.</h2>
+    <p class="lead">O Agente de lista é um pedaço do Método Cadência B2B, o mesmo processo que eu uso para levar empresas de serviços de TI até a reunião com quem decide. A lista abre a porta. São as outras três etapas que transformam nomes em conversa.</p>
+
+    <div class="trilha">
+      <div class="etapa feita"><div class="n">1</div><b>Clareza de quem alcançar</b><small>Cliente ideal por escrito antes de procurar contato</small><span class="st">Feito aqui</span></div>
+      <div class="etapa feita"><div class="n">2</div><b>Lista a partir do perfil</b><small>Empresas de verdade, com motivo para falar agora</small><span class="st">Feito aqui</span></div>
+      <div class="etapa"><div class="n">3</div><b>Dado checado</b><small>Empresa, cargo e contato conferidos antes de entrar na cadência</small><span class="st">Próxima</span></div>
+      <div class="etapa"><div class="n">4</div><b>Chegar antes</b><small>E-mail e LinkedIn primeiro. Quando o telefone toca, o seu nome já apareceu</small><span class="st">Próxima</span></div>
+      <div class="etapa"><div class="n">5</div><b>Medir</b><small>Número toda semana, para saber o que ajustar, e não impressão</small><span class="st">Próxima</span></div>
+    </div>
+
+  </div>
+</footer>
+
+<section class="prox">
+  <div class="prox-cab"><small>Próximo passo</small><h2>Escolha como quer continuar</h2>
+    <div class="prox-prova"><span><b>20+</b> anos em vendas</span><span><b>500+</b> reuniões qualificadas agendadas</span></div></div>
+  <div class="prox-grade">
+    <a class="prox-b prox-call" href="https://cal.com/cadenciab2b/30min" target="_blank" rel="noopener">
+      <div class="prox-banner">
+        <div class="pb-olho">Conversa de 30 minutos</div>
+        <div class="pb-tit">Sua lista revisada <span>comigo</span></div>
+        <ul class="pb-lista">
+          <li>Quem fica, quem sai e por quê</li>
+          <li>As 3 empresas por onde eu começaria</li>
+          <li>O primeiro toque, a partir do sinal</li>
+          <li>As etapas 3, 4 e 5 para a sua empresa</li>
+        </ul>
+      </div>
+      <div class="prox-p"><span class="t">Conversa de trabalho em cima da sua lista, sem apresentação de proposta. Eu mesma faço a prospecção dos meus clientes, por isso atendo poucas empresas por vez.</span>
+        <span class="prox-btn">Agendar conversa com a Daniela →</span></div>
+    </a>
+    <a class="prox-b prox-zap" href="https://wa.me/551151290831?text=Ol%C3%A1%20Daniela%2C%20peguei%20o%20Agente%20de%20lista%20e%20quero%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener">
+      <div class="prox-banner">
+        <div class="pb-olho">WhatsApp</div>
+        <div class="pb-tit">Travou em algum <span>passo do agente?</span></div>
+        <div class="pb-chat">
+          <p class="eu">O agente trouxe empresa fora do meu porte. O que eu ajusto?</p>
+          <p class="ela">Me manda o seu filtro de CNAE e porte que eu te digo onde apertar.</p>
+        </div>
+      </div>
+      <div class="prox-p"><span class="t">Mande onde parou ou um print da tabela, sem dados de contato. Respondo pessoalmente.</span>
+        <span class="prox-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Falar com a Daniela no WhatsApp</span></div>
+    </a>
+  </div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const val=(id,padrao)=>{const t=$(id).value.trim().replace(/\s*\n\s*/g,"; ");return t||null};
+const m=(t,padrao)=>t?`<mark>${esc(t)}</mark>`:`<mark>[${padrao}]</mark>`;
+
+function textoAgente(html){
+  const f=html?m:(t,p)=>t||`[${p}]`;
+  const porte=[...document.querySelectorAll(".porte:checked")].map(i=>i.value).join("; ");
+  const sinais=[...document.querySelectorAll(".sig:checked")].map(i=>i.value).join("; ");
+  const qtd=$("qtd").value||"20";
+  return `# Agente de lista · instruções
+
+Você é meu assistente de pesquisa para montar uma lista de prospecção B2B. Eu sou sócio de uma empresa de serviços de TI. Você pesquisa e organiza. Quem confere, decide e faz o contato sou eu.
+
+## Regras que você nunca quebra
+1. Nunca invente empresa, CNPJ, nome de pessoa, cargo, e-mail, telefone, número de funcionários, notícia ou data.
+2. Toda informação vem com a fonte (link ou nome da base) e a data do fato. Sem fonte, escreva "não encontrado".
+3. Não monte e-mail por padrão (nome.sobrenome@empresa) e não busque contato pessoal. Traga só o cargo de quem decide e onde procurar a pessoa.
+4. Use só dados públicos de empresas e informação profissional. Nada da vida pessoal de ninguém.
+5. Se você não tiver acesso à internet nesta conversa, diga isso logo no começo e trabalhe só com a lista que eu colar ou anexar.
+6. Ao terminar, diga o que eu preciso conferir à mão.
+
+## Meu cliente ideal
+- O que eu vendo: ${f(val("servico"),"o que você vende")}
+- Tipo de empresa: ${f(val("setor"),"tipo de empresa")}
+- CNAEs: ${f(val("cnae"),"códigos CNAE")}
+- Porte na Receita Federal: ${f(porte,"porte")}
+- Funcionários (LinkedIn): ${f(val("func"),"faixa de funcionários")}
+- Região: ${f(val("regiao"),"UF e municípios")}
+- CNPJ aberto há pelo menos: ${f($("anos").value.trim()?$("anos").value.trim()+" anos":null,"anos")}
+- Quem decide: ${f(val("decisor"),"cargo de quem decide")}
+- Não entra na lista: ${f(val("nao"),"regras de exclusão")}
+
+## Fontes, nesta ordem
+1. Dados abertos do CNPJ da Receita Federal (arquivos.receitafederal.gov.br/dados/cnpj/dados_abertos_cnpj/) e serviços que usam essa base: Casa dos Dados (busca por CNAE, UF e município), BrasilAPI e Minha Receita (consulta de um CNPJ). Daqui saem: razão social, nome fantasia, CNPJ, situação cadastral, CNAE, porte, data de abertura, município, UF e quadro de sócios.
+2. Tabela CNAE do IBGE (concla.ibge.gov.br) para conferir códigos e descrições.
+3. Página da empresa no LinkedIn: número de funcionários, vagas abertas e cargo de quem decide.
+4. Site da empresa, notícias, portais de vagas e Reclame Aqui: sinais de momento.
+Atenção: a Receita não informa número de funcionários nem quem é o fornecedor de TI. Telefone e e-mail do cadastro do CNPJ muitas vezes são do escritório de contabilidade; não trate como contato de quem decide.
+
+## Como trabalhar
+Passo 1. Antes de buscar, me devolva o meu cliente ideal em 5 linhas e a descrição oficial de cada CNAE. Aponte o que estiver vago. Espere eu confirmar.
+Passo 2. Busque até ${f(qtd,"20")} empresas que cabem no filtro: CNAE, porte, região, situação cadastral ATIVA e tempo mínimo de CNPJ.
+Passo 3. Para cada empresa, procure 1 sinal público dos últimos 6 meses entre estes: ${f(sinais,"sinais de momento")}. Cite o link e a data do fato. Se não achar, escreva "não encontrado": a empresa fica na lista, sem prioridade.
+Passo 4. Tire da lista quem bate nas regras de "Não entra na lista" e diga o motivo.
+Passo 5. Entregue a tabela.
+
+## Formato da resposta
+Tabela com as colunas: Empresa | CNPJ | CNAE principal | Porte | Município/UF | Abertura | Funcionários (LinkedIn) | Cargo de quem decide | Sinal | Fonte | Data do fato | Consultado em | Prioridade
+Prioridade: A = no perfil e com sinal conferido; B = no perfil, sem sinal; C = ficou dúvida.
+Depois da tabela, em tópicos:
+- Empresas descartadas e o motivo.
+- O que eu preciso conferir à mão antes de ligar.
+- O que ficou em dúvida.
+Se eu pedir, entregue a mesma tabela em CSV.`;
+}
+
+function prompts(){
+  const e=$("empresa").value.trim(),c=$("cidade").value.trim(),s=$("servico").value.trim();
+  const E=e?`<mark>${esc(e)}</mark>`:"<mark>[sua empresa]</mark>",C=c?`<mark>${esc(c)}</mark>`:"<mark>[sua cidade]</mark>",
+        S=s?`<mark>${esc(s)}</mark>`:"<mark>[seu serviço]</mark>",St=$("setor").value.trim(),ST=St?`<mark>${esc(St)}</mark>`:"<mark>[seu tipo de cliente]</mark>";
+  $("prompts").innerHTML=[
+    `Quais empresas de ${S} atendem em ${C}? Cite as fontes.`,
+    `O que você sabe sobre a ${E}, de ${C}? Cite as fontes.`,
+    `Compare a ${E} com outras empresas de ${S} da região.`,
+    `Que riscos eu deveria considerar antes de contratar a ${E}?`,
+    `A ${E} tem experiência com ${ST}?`,
+    `Que tipo de cliente a ${E} atende melhor?`
+  ].map(p=>`<div>${p}</div>`).join("");
+}
+
+function atualizar(){$("agente").innerHTML=textoAgente(true);prompts();}
+document.addEventListener("input",atualizar);document.addEventListener("change",atualizar);atualizar();
+
+$("copiar").onclick=e=>{navigator.clipboard.writeText(textoAgente(false)).then(()=>{const b=e.target,t=b.textContent;b.textContent="Copiado!";setTimeout(()=>b.textContent=t,1500)})};
+$("baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([textoAgente(false)],{type:"text/plain;charset=utf-8"}));a.download="agente-de-lista.txt";a.click();};
+</script>
+</body>
+</html>
